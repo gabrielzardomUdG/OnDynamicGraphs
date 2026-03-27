@@ -1,0 +1,2 @@
+class AppFatalError(Exception):
+    pass

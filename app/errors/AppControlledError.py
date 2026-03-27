@@ -1,0 +1,2 @@
+class AppControlledError(Exception):
+    pass
