@@ -1,17 +1,15 @@
-from app.configuration.settings import settings
-from app.flows.db_creators.CreateStableCoinDB1 import CreateStableCoinDB1
-from app.readers.BigCsvReader import BigCsvBaseReader
+import networkx as nx
+from matplotlib import pyplot as plt
 
-"""
-test : BigCsvBaseReader = BigCsvBaseReader("../datasets/raw/snap_standford/ERC20-stablecoins/token_transfers.csv", chunk_size=5)
-print("--------------------")
-print(test)
-for i in range(0, 3):
-    print(test.read_next_chunk())
+from app.displayers.GraphDrawer import GraphDrawer
+from app.synthesizer.generators.SyntheticGraphGenerator import SyntheticGraphGenerator
 
-print(settings.PROJECT_NAME)
-print(settings.ARANGO_1_URI)
-"""
+generator : SyntheticGraphGenerator = SyntheticGraphGenerator(10, 21,
+                                                              0, 100,
+                                                              3, 5,
+                                                              False, 42)
 
-flow : CreateStableCoinDB1 = CreateStableCoinDB1()
-flow.construct()
+graph   : nx.DiGraph | nx.Graph = generator.generate()
+drawer  : GraphDrawer = GraphDrawer(graph)
+generator.draw()
+plt.show()

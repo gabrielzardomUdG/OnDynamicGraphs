@@ -12,3 +12,4 @@ pip install networkx 3.6.1  <br>
 pip install pydantic-settings 2.13.1 <br>
 pip install pandas 3.0.1 <br>
 pip install python-arango 8.3.0 <br>
+pio install matplotlib 26.0.1 <br>
